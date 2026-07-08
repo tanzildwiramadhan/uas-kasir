@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class SaleDetail extends Model
+{
+    protected $fillable = [
+        'sale_id',
+        'product_id',
+        'qty',
+        'price',
+        'discount',
+        'subtotal',
+    ];
+
+    protected $casts = [
+        'qty'      => 'integer',
+        'price'    => 'float',
+        'discount' => 'float',
+        'subtotal' => 'float',
+    ];
+
+    public function sale()
+    {
+        return $this->belongsTo(Sale::class);
+    }
+
+    public function product()
+    {
+        return $this->belongsTo(Product::class);
+    }
+}
